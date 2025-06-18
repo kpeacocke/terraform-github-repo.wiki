@@ -108,7 +108,7 @@ func LoadDotEnv() <span class="cov0" title="0">{
                 }
                 <span class="cov0" title="0">key := strings.TrimSpace(parts[0])
                 value := strings.Trim(strings.TrimSpace(parts[1]), `"`)
-                
+
                 // Only set if not already present in environment
                 if os.Getenv(key) == "" </span><span class="cov0" title="0">{
                         os.Setenv(key, value)
