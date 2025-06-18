@@ -81,8 +81,15 @@ import (
 )
 
 // LoadDotEnv loads environment variables from a .env file in the project root.
+// This function will not override environment variables that are already set.
 func LoadDotEnv() <span class="cov0" title="0">{
-        file, err := os.Open(".env")
+        // First check if file exists
+        if _, err := os.Stat(".env"); os.IsNotExist(err) </span><span class="cov0" title="0">{
+                log.Printf("[INFO] No .env file found. Using existing environment variables.")
+                return
+        }</span>
+
+        <span class="cov0" title="0">file, err := os.Open(".env")
         if err != nil </span><span class="cov0" title="0">{
                 log.Printf("[WARN] Could not open .env file: %v", err)
                 return
@@ -101,7 +108,11 @@ func LoadDotEnv() <span class="cov0" title="0">{
                 }
                 <span class="cov0" title="0">key := strings.TrimSpace(parts[0])
                 value := strings.Trim(strings.TrimSpace(parts[1]), `"`)
-                os.Setenv(key, value)</span>
+                
+                // Only set if not already present in environment
+                if os.Getenv(key) == "" </span><span class="cov0" title="0">{
+                        os.Setenv(key, value)
+                }</span>
         }
         <span class="cov0" title="0">if err := scanner.Err(); err != nil </span><span class="cov0" title="0">{
                 log.Printf("[WARN] Error reading .env file: %v", err)
