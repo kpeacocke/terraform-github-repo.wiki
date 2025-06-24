@@ -1,1 +1,1 @@
-Welcome to the git-practice wiki!
+Welcome to the wiki!
